@@ -23,9 +23,8 @@ services:
       com.ddev.site-name: ${DDEV_SITENAME}
       com.ddev.approot: ${DDEV_APPROOT}
     volumes:
-      - ".:/mnt/ddev_config"
+      - ".:/mnt/ddev_config:ro"
       - "../:/mnt/ddev_app"
-      - "ddev-global-cache:/mnt/ddev-global-cache"
     configs:
       - source: ddev-passwordless-login.php
         target: /var/www/html/plugins/ddev-passwordless-login.php
