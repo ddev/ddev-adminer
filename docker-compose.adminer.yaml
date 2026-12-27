@@ -2,7 +2,7 @@
 services:
   adminer:
     container_name: ddev-${DDEV_SITENAME}-adminer
-    image: ${ADMINER_DOCKER_IMAGE:-adminer:6-standalone}
+    image: ${ADMINER_DOCKER_IMAGE:-adminer:6.3.4-standalone}
     hostname: ${DDEV_SITENAME}-adminer
     # Started as root, entrypoint.sh drops to the host user.
     user: root
