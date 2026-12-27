@@ -23,9 +23,11 @@ services:
       com.ddev.site-name: ${DDEV_SITENAME}
       com.ddev.approot: ${DDEV_APPROOT}
     volumes:
-      - ".:/mnt/ddev_config"
+      - ".:/mnt/ddev_config:ro"
+      # Writable, so that Adminer can edit SQLite databases in the project,
+      # except for .ddev, where the service could add hooks that run on the host.
       - "../:/mnt/ddev_app"
-      - "ddev-global-cache:/mnt/ddev-global-cache"
+      - ".:/mnt/ddev_app/.ddev:ro"
     configs:
       - source: ddev-passwordless-login.php
         target: /var/www/html/plugins/ddev-passwordless-login.php
