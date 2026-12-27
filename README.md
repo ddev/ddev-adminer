@@ -42,6 +42,18 @@ ddev dotenv set .ddev/.env.adminer \
 
 Make sure the owner of the SQLite database file is the same as the user which adminer is running as.
 
+### Without `ddev-router`
+
+If `ddev-router` is in `omit_containers`, the add-on publishes Adminer on `http://127.0.0.1:9100`, so only your own machine can reach it.
+
+To reach it from other machines, or with a remote Docker host, let the project's ports listen on all interfaces. Everyone who can reach the port is logged in to the database, so do this only on a network you trust:
+
+```bash
+ddev config --bind-all-interfaces
+ddev add-on get ddev/ddev-adminer
+ddev restart
+```
+
 ## Advanced Customization
 
 To change the design:
